@@ -121,14 +121,48 @@
       background: radial-gradient(circle at 80% 15%, rgba(255,255,255,.25), transparent 55%), linear-gradient(160deg, var(--c1), var(--c2));
       display: flex; flex-direction: column; justify-content: space-between;
     }
+    .card-art { position: relative; overflow: hidden; isolation: isolate; }
+    .art-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .card-art.has-img::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(0,0,0,.4), rgba(0,0,0,0) 34%, rgba(0,0,0,0) 46%, rgba(0,0,0,.66)); }
+    .card:hover .art-img { transform: scale(1.04); }
     .card-art .row { display: flex; justify-content: space-between; font: 400 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
     .card-art h3 { margin: 0; font: 600 clamp(30px, 3.2vw, 46px)/1 var(--sans); letter-spacing: -0.04em; }
-    .card-body { padding: 20px 22px 24px; }
+    .card { transition: border-color .25s, transform .35s cubic-bezier(.2,.7,.2,1); }
+    .card:hover { border-color: #bdb9ae; transform: translateY(-4px); }
+    .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .card-body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+    .card-more { margin-top: auto; padding-top: 18px; font: 400 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+    .card:hover .card-more { color: var(--accent); }
+    @media (prefers-reduced-motion: reduce) { .card, .card:hover, .art-img, .card:hover .art-img { transition: none; transform: none; } }
     .card-body .kicker { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
-    .card-body p.blurb { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: var(--soft); }
+    /* Cards are teasers: the full write-up is on each project page, so the blurb is capped */
+    .card-body p.blurb { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: var(--soft);
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
     .chips li { font: 400 12px var(--mono); padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
     .lane { position: relative; flex: 1; min-height: 120px; }
+    /* The Work section is pinned to one screen height, so on small or short screens the cards must shrink to fit */
+    @media (max-width: 760px) {
+      .work-head { padding-top: 80px; padding-bottom: 16px; }
+      .work-head h2 { font-size: clamp(34px, 10vw, 48px); }
+      .card-art { height: clamp(104px, 17vh, 150px); padding: 14px 18px; }
+      .card-art h3 { font-size: clamp(26px, 7.5vw, 32px); }
+      .card-body { padding: 14px 18px 16px; }
+      .card-body .kicker { margin-bottom: 8px; font-size: 13px; }
+      .card-body p.blurb { -webkit-line-clamp: 3; font-size: 14px; margin-bottom: 12px; }
+      .card-more { padding-top: 10px; }
+      .lane { min-height: 72px; }
+    }
+    @media (max-height: 760px) {
+      .chips { display: none; }
+      .card-body p.blurb { -webkit-line-clamp: 3; }
+      .lane { min-height: 72px; }
+    }
+    @media (max-height: 620px) {
+      .work-head { padding-top: 72px; }
+      .card-art { height: 96px; }
+      .card-body p.blurb { -webkit-line-clamp: 2; }
+    }
     #amr { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .amr-toast {
       position: absolute; left: 50%; top: 8%; transform: translateX(-50%);
@@ -221,7 +255,7 @@
               <span class="label">Selected work</span>
               <h2>Things I've built<span>.</span></h2>
             </div>
-            <span class="counter"><b id="count">01</b> / <span id="total">05</span></span>
+            <span class="counter"><b id="count">01</b> / <span id="total">10</span></span>
           </div>
           <div class="track" id="track"></div>
           <div class="lane"><canvas id="amr" aria-hidden="true"></canvas><span class="amr-toast" id="amr-toast">Goal reached ✓</span></div>
@@ -270,43 +304,217 @@
     import * as THREE from 'three';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-
     // ---------- Content ----------
+    // BEGIN GENERATED PROJECTS: written by tools/build-projects.mjs from data/projects.js. Edit the data file, not this block.
     const PROJECTS = [
       {
-        title: 'TextileConnect', kicker: 'Platform · In progress', stat: '16 tables',
-        blurb: "A digital chain of custody for India's textile MSMEs: QR-verified transfers replace oral yarn contracts and handwritten gate passes. Flutter app and NestJS/PostgreSQL backend, 6 user roles, role-based access and an immutable audit trail.",
-        tags: ['Flutter', 'NestJS', 'PostgreSQL', 'AWS'], colors: ['#ff6a2b', '#2a0d04'],
+        "slug": "textileconnect",
+        "title": "TextileConnect",
+        "kicker": "Platform · In progress",
+        "stat": "25 tables",
+        "blurb": "A digital chain of custody for India's textile MSMEs: QR-verified gate passes, warehouse scans and delivery confirmations replace oral yarn contracts and handwritten paperwork. Flutter app and NestJS/PostgreSQL backend, 6 user roles, role-based access and an immutable audit trail.",
+        "tags": [
+          "Flutter",
+          "NestJS",
+          "PostgreSQL",
+          "AWS"
+        ],
+        "colors": [
+          "#ff6a2b",
+          "#2a0d04"
+        ],
+        "image": "assets/projects/textileconnect.webp",
+        "imageAlt": "TextileConnect app showing a gate pass with live tracking and delivery progress",
+        "imagePos": "right center"
       },
       {
-        title: 'Pick & Place Arm', kicker: '2-DOF · Mechanical design', stat: '±0.1 mm',
-        blurb: 'A revolute planar arm for desktop SMT assembly. Kinematics, harmonic-drive sizing, static and modal FEA. All 18 quantitative specs met, in Aluminium 6061-T6 chosen with Ashby indices. Fabrication-ready.',
-        tags: ['SolidWorks', 'MATLAB', 'FEA'], colors: ['#d9dde3', '#3a4048'],
+        "slug": "amr-control",
+        "title": "AMR Control",
+        "kicker": "ROS 2 · Robot + fleet software",
+        "stat": "4 steps",
+        "blurb": "Building a mobile robot takes a weekend. Making it drive itself takes weeks of ROS 2 work, and every new robot starts that work again. AMR Control cuts it to four steps, all in a web browser: flash, install, describe, drive. Then, when one robot becomes five, it turns into a fleet manager.",
+        "tags": [
+          "ROS 2",
+          "Nav2",
+          "FastAPI",
+          "React",
+          "ESP32"
+        ],
+        "colors": [
+          "#2fbf8f",
+          "#05231a"
+        ],
+        "image": "assets/projects/amr-control.webp",
+        "imageAlt": "AMR Fleet dashboard overview: robots online, jobs, utilisation and battery, a live floor map with robots on it, and the robot list",
+        "imagePos": "center"
       },
       {
-        title: 'Person Follower Bot', kicker: 'Mobile robot · Vision', stat: 'Real-time',
-        blurb: 'A mobile robot that detects and follows a person using OpenCV on a Raspberry Pi, driving ESC-controlled DC motors from a LiPo with buck-regulated rails.',
-        tags: ['Raspberry Pi', 'OpenCV', 'Python'], colors: ['#4f8cff', '#07122b'],
+        "slug": "sees-and-feels-sorter",
+        "title": "Sees & Feels Sorter",
+        "kicker": "Physical AI · Hackathon",
+        "stat": "No load cell",
+        "blurb": "Team build at the B1 Hacktober Physical AI hackathon in Bengaluru. An SO-101 arm grasps items with a learned ACT policy, weighs them through its own motor load instead of a load cell, checks every motion in a MuJoCo digital twin, and sorts them by weight.",
+        "tags": [
+          "LeRobot",
+          "ACT",
+          "MuJoCo",
+          "Python"
+        ],
+        "colors": [
+          "#b86e00",
+          "#2b1d00"
+        ],
+        "image": "assets/projects/sees-and-feels-sorter.webp",
+        "imageAlt": "Overhead camera view of the SO-101 arm above the mat, with an item and the paper drop spots",
+        "imagePos": "center"
       },
       {
-        title: 'Industrial AMR', kicker: 'ROS2 · In progress', stat: 'SLAM + Nav2',
-        blurb: 'A modular autonomous mobile robot for industrial material handling. SLAM for mapping and localisation, Nav2 for path planning and obstacle avoidance.',
-        tags: ['ROS2', 'SLAM', 'Nav2'], colors: ['#2fbf8f', '#05231a'],
+        "slug": "kavach",
+        "title": "Kavach",
+        "kicker": "Campus safety · Prototype",
+        "stat": "Rotating QR",
+        "blurb": "Campus safety for KLE Tech: identify at the doors, anonymous in between. Rotating-QR checks at checkpoints, CCTV that flags dangerous behaviour without identifying anyone, and Saathi Walk night escorts. Android app for students and guards, laptop console with a 3D digital twin.",
+        "tags": [
+          "React",
+          "Capacitor",
+          "Cesium",
+          "Node.js"
+        ],
+        "colors": [
+          "#ff4d6d",
+          "#2b0710"
+        ],
+        "image": "assets/projects/kavach.webp",
+        "imageAlt": "Kavach admin console overview with campus counters and the live campus map",
+        "imagePos": "right center"
       },
       {
-        title: 'Depth from RGB', kicker: 'Perception · AI', stat: '1 camera',
-        blurb: 'A low-cost depth camera alternative: depth maps from a single RGB camera using an AI model, without stereo or time-of-flight hardware.',
-        tags: ['Python', 'Depth model', 'Computer vision'], colors: ['#a77bff', '#160b2e'],
+        "slug": "jigyasa",
+        "title": "JIGYASA",
+        "kicker": "Lab transport AMR · Mini project",
+        "stat": "15 kg payload",
+        "blurb": "An autonomous robot that carries materials around the lab. Its body is a flat-pack design of laser-cut, bent mild steel under a clear acrylic lid, and the whole robot is tested in a Gazebo lab aisle, driven from MATLAB over ROS 2, before it is built.",
+        "tags": [
+          "Fusion 360",
+          "Sheet metal",
+          "ROS 2",
+          "Gazebo",
+          "MATLAB"
+        ],
+        "colors": [
+          "#ff7ad9",
+          "#2a0722"
+        ],
+        "image": "assets/projects/jigyasa.webp",
+        "imageAlt": "Fusion 360 render of the JIGYASA robot: a rounded sheet-metal body with a black bumper band, drive wheels and a lifted tray on top",
+        "imagePos": "right center"
       },
+      {
+        "slug": "quadruped",
+        "title": "Quadruped",
+        "kicker": "Legged robot · Simulation",
+        "stat": "0.5 kg",
+        "blurb": "A small servo-driven quadruped designed in Fusion 360 and simulated in MuJoCo. A model of the MG90S servo, with torque that falls off with speed, drives four behaviours: stand, crawl, rear up on the back feet, and jump.",
+        "tags": [
+          "Fusion 360",
+          "MuJoCo",
+          "Python"
+        ],
+        "colors": [
+          "#0b7f93",
+          "#032a30"
+        ],
+        "image": "assets/projects/quadruped.webp",
+        "imageAlt": "The quadruped crawling in the MuJoCo simulation",
+        "imagePos": "center"
+      },
+      {
+        "slug": "pick-and-place-arm",
+        "title": "Pick & Place Arm",
+        "kicker": "2-DOF · Mechanical design",
+        "stat": "±0.1 mm",
+        "blurb": "A revolute planar arm for desktop SMT assembly. Kinematics, harmonic-drive sizing, static and modal FEA. All 18 quantitative specs met, in Aluminium 6061-T6 chosen with Ashby indices. Fabrication-ready.",
+        "tags": [
+          "SolidWorks",
+          "MATLAB",
+          "FEA"
+        ],
+        "colors": [
+          "#d9dde3",
+          "#3a4048"
+        ]
+      },
+      {
+        "slug": "cims",
+        "title": "CIMS",
+        "kicker": "University project management · Web app",
+        "stat": "10 project types",
+        "blurb": "A project management system for the Automation & Robotics department at KLE Tech. Students register their projects, mentors and the HOD approve them, and every project gets a number, a team, a timeline and a live status, with the lab's components, purchases and returns run under it.",
+        "tags": [
+          "Node.js",
+          "Express",
+          "SQLite",
+          "JWT"
+        ],
+        "colors": [
+          "#f1ede4",
+          "#5a1a1a"
+        ],
+        "image": "assets/projects/cims.webp",
+        "imageAlt": "CIMS sign-in page in KLE Tech branding",
+        "imagePos": "right center"
+      },
+      {
+        "slug": "person-follower-bot",
+        "title": "Person Follower Bot",
+        "kicker": "Mobile robot · Vision",
+        "stat": "Real-time",
+        "blurb": "A mobile robot that finds a person and follows them. OpenCV face detection on an IP camera feed decides the steering, and a Raspberry Pi drives ESC-controlled DC motors from a LiPo with buck-regulated rails.",
+        "tags": [
+          "Raspberry Pi",
+          "OpenCV",
+          "Python"
+        ],
+        "colors": [
+          "#4f8cff",
+          "#07122b"
+        ]
+      },
+      {
+        "slug": "depth-from-rgb",
+        "title": "Depth from RGB",
+        "kicker": "Perception · Gen AI",
+        "stat": "±5% to 4 m",
+        "blurb": "Warehouse perception from a single cheap webcam. Depth Anything V2 turns each frame into a depth map in metres, YOLOv8 finds the objects, and every detection gets its real distance and a danger, warning or clear zone, live in a browser dashboard.",
+        "tags": [
+          "Depth Anything V2",
+          "YOLOv8",
+          "PyTorch",
+          "Raspberry Pi"
+        ],
+        "colors": [
+          "#a77bff",
+          "#160b2e"
+        ],
+        "image": "assets/projects/depth-from-rgb.webp",
+        "imageAlt": "Camera feed beside its metric depth map, with a keyboard, mouse and phone each labelled with its distance",
+        "imagePos": "center"
+      }
     ];
+    const pad = n => String(n).padStart(2, '0');
+    const artInk = p => {
+  if (p.image) return '#fff';
+  const light = parseInt(p.colors[0].slice(1, 3), 16) > 200 && parseInt(p.colors[0].slice(5, 7), 16) > 200;
+  return p.ink === 'dark' || light ? '#141416' : '#fff';
+};
+    // END GENERATED PROJECTS
+
     const CONTACT = {
       email: 'Shlok@vengurlekar.co.in',
       links: [['LinkedIn', 'https://linkedin.com/in/shlok-vengurlekar'], ['GitHub', 'https://github.com/Shlokvenga']],
     };
 
     const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const pad = n => String(n).padStart(2, '0');
-    const isLight = hex => parseInt(hex.slice(1, 3), 16) > 200 && parseInt(hex.slice(5, 7), 16) > 200;
 
     document.getElementById('year').textContent = new Date().getFullYear();
     console.log('%cShlok%c.', 'font: 600 40px Geist, sans-serif; color: #f2f1ee; background: #0a0a0b; padding: 6px 0 6px 12px', 'font: 600 40px Geist, sans-serif; color: #ff5a1f; background: #0a0a0b; padding: 6px 12px 6px 0');
@@ -319,8 +527,9 @@
 
     const trackEl = document.getElementById('track');
     trackEl.innerHTML = PROJECTS.map((p, i) => `
-      <article class="card">
-        <div class="card-art" style="--c1:${p.colors[0]};--c2:${p.colors[1]};--art-ink:${isLight(p.colors[0]) ? '#141416' : '#fff'}">
+      <a class="card" href="projects/${p.slug}/index.html">
+        <div class="card-art${p.image ? ' has-img' : ''}" style="--c1:${p.colors[0]};--c2:${p.colors[1]};--art-ink:${artInk(p)}">
+          ${p.image ? `<img class="art-img" src="${p.image}" alt="${esc(p.imageAlt || '')}" loading="lazy" decoding="async" style="object-position:${p.imagePos || 'center'}">` : ''}
           <div class="row"><span>${pad(i + 1)}</span><span>${esc(p.stat)}</span></div>
           <h3>${esc(p.title)}</h3>
         </div>
@@ -328,8 +537,9 @@
           <p class="kicker">${esc(p.kicker)}</p>
           <p class="blurb">${esc(p.blurb)}</p>
           <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+          <span class="card-more">View project <span aria-hidden="true">→</span></span>
         </div>
-      </article>`).join('');
+      </a>`).join('');
 
     // ---------- Shared 3D helpers ----------
     const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
