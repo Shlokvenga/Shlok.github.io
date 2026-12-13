@@ -6,7 +6,8 @@
 // Card fields:   slug, title, kicker, stat, blurb, tags, colors [light, dark], ink ('dark' forces dark text on the art),
 //                image (path from the site root, 1800x760 WebP; a matching <slug>-og.jpg is used for link previews), imageAlt, imagePos (CSS object-position)
 // Page fields:   context, year, team, status, facts [[value, label]], sections [{ title, text: [...], list: [...] }], links [[label, url]],
-//                gallery [[image path from the site root, alt text, caption]] shown uncropped below the write-up
+//                gallery [[image path from the site root, alt text, caption]] shown uncropped below the write-up,
+//                flow { steps: [[label, detail]], note } drawn as an animated how-it-works diagram under the banner
 
 export const PROJECTS = [
   {
@@ -23,6 +24,7 @@ export const PROJECTS = [
       ['assets/projects/amr-control-setup.webp', 'Robot setup wizard with detected motor firmware and lidar, drive geometry settings and a guided drive-straight calibration step', 'Setup: the dashboard finds the motor board and lidar, then walks through drive geometry and calibration.'],
       ['assets/projects/amr-control-analytics.webp', 'Analytics page with jobs completed, success rate, throughput over time, time by state per robot, distance driven and battery level charts', 'Analytics: throughput, success rate, how each robot spends its time, distance driven and battery over the day.'],
     ],
+    flow: {"steps": [["Browser", "Click a goal, start a mission"], ["Fleet server", "Plans the route, reserves floor space"], ["Robot computer", "Nav2 drives each reserved segment"], ["Motor board", "ESP32 firmware: PID, encoders, E-stop"]], "note": "Odometry, lidar and the map stream back to the browser at 10 Hz"},
     sections: [
       { title: 'The weeks nobody warns you about', text: [
         "The robot drives. Then the real work starts: a motor driver, odometry, a lidar driver, tuning slam_toolbox and Nav2, launch files and a URDF, and finally your own tools just to see what the robot is doing. Students, makers and labs rebuild that same stack for every project.",
@@ -74,6 +76,7 @@ export const PROJECTS = [
       ['assets/projects/jigyasa-assembly.webp', 'Two renders of the JIGYASA body: the full assembly with bumper band and wheels, and the powder-coated shell with its lifted pallet tray', 'The assembly in Fusion 360, and the sheet-metal shell with its pallet tray as it will look powder coated.'],
       ['assets/projects/jigyasa-flat-patterns.webp', 'Eight flat sheet-metal patterns: body band, base pan, top ring, left and right Z holders, acrylic lid, camera stand panel and pallet', 'Flat patterns, unfolded from the 3D model: each goes to the laser cutter as a 1:1 drawing.'],
     ],
+    flow: {"steps": [["Requirements", "15 kg payload, 15 mm stops"], ["Fusion 360", "Flat-pack sheet-metal body"], ["Gazebo aisle", "ROS 2, driven from MATLAB"], ["Checks", "Drift, stop error, turn heading"], ["Laser cutter", "19 parts as 1:1 DXFs"]], "note": "A failed check sends the design back to Fusion 360"},
     sections: [
       { title: 'The brief', text: [
         'An autonomous mobile robot for moving material between lab stations: a two-wheel differential drive with castors, LiDAR and IMU, a Raspberry Pi for high-level control and an ESP32 driving the motors.',
@@ -114,6 +117,8 @@ export const PROJECTS = [
     tags: ['LeRobot', 'ACT', 'MuJoCo', 'Python'], colors: ['#b86e00', '#2b1d00'],
     context: 'B1 Hacktober Physical AI Hackathon, Bharat1.ai, Bengaluru', year: 'Oct 2026', team: 'Team project',
     facts: [['3', 'weight classes'], ['~2 s', 'to weigh after the lift'], ['2', 'cameras: top and wrist'], ['0', 'load cells']],
+    flow: {"steps": [["Cameras", "Top and wrist views"], ["ACT policy", "Grasps the nearest item"], ["Stall detected", "The script takes over"], ["Weigh", "Shoulder dithers, load becomes grams"], ["Sort", "Under 50 g, 50 to 100 g, over 100 g"]], "note": "Every move is checked in the MuJoCo twin before it reaches the motors"},
+    gallery: [["assets/projects/sees-and-feels-sorter-gripper.webp", "The wrist camera's view: the SO-101 gripper jaws open above a white item on a dark mat", "The wrist camera, one of the two views the ACT policy learns to grasp from."], ["assets/projects/sees-and-feels-sorter-overhead.webp", "Top camera view of the SO-101 arm over a dark mat with small white items scattered on it", "The top camera: the arm and the items it has to find, grasp and weigh."]],
     sections: [
       { title: 'The idea', text: [
         "Vision can't tell a full box from an empty one. Three identical-looking containers, filled to about 25 g, 75 g and 125 g, are scattered in front of the arm. It has to sort them by weight using only what it already has: cameras and its own servos.",
@@ -144,6 +149,7 @@ export const PROJECTS = [
       ['assets/projects/depth-from-rgb-dashboard.webp', 'Warehouse Depth Perception dashboard with distance, zone, depth range, inference time, camera feed, depth map and a table of detected objects', 'The live dashboard: a danger alert, the camera feed and its depth map side by side, and every detected object with its distance.'],
       ['assets/projects/depth-from-rgb-architecture.webp', 'System architecture: USB camera to Raspberry Pi 4 to MacBook Pro running YOLOv8n and Depth Anything V2, then distance analysis and output', 'System architecture, from the USB camera through the Raspberry Pi to the models on the laptop.'],
     ],
+    flow: {"steps": [["Webcam", "Logitech C270, 1280×720"], ["Raspberry Pi 4", "MJPEG over the network"], ["Depth Anything V2", "Metres for every pixel"], ["YOLOv8n", "Each box takes its median depth"], ["Zones", "Danger, warning or clear"], ["Dashboard", "Live over WebSocket"]]},
     sections: [
       { title: 'The question', text: [
         'Warehouse robots usually see in 3D with LiDAR, stereo rigs or RGB-D cameras, which small operators often cannot afford. Can a single webcam and a metric depth model do the job instead?',
@@ -171,6 +177,7 @@ export const PROJECTS = [
     tags: ['SolidWorks', 'MATLAB', 'FEA'], colors: ['#d9dde3', '#3a4048'],
     context: 'Mechanical design project',
     facts: [['±0.1 mm', 'positioning'], ['18 / 18', 'quantitative specs met'], ['2', 'degrees of freedom']],
+    flow: {"steps": [["18 specs", "±0.1 mm repeatability"], ["Kinematics", "Forward and inverse"], ["Harmonic drives", "Sized for each joint"], ["FEA", "Static and modal"], ["Material", "Ashby indices pick Al 6061-T6"], ["Fabrication-ready", "All 18 specs met"]]},
     sections: [
       { title: 'The brief', text: [
         'A two-degree-of-freedom revolute planar arm for desktop surface-mount assembly, where parts have to land within a tenth of a millimetre.',
@@ -192,6 +199,8 @@ export const PROJECTS = [
     tags: ['Fusion 360', 'MuJoCo', 'Python'], colors: ['#0b7f93', '#032a30'],
     context: 'Personal project', year: '2026', status: 'In progress',
     facts: [['0.503 kg', 'design mass'], ['0.216 N·m', 'servo stall torque'], ['4', 'behaviours']],
+    flow: {"steps": [["Fusion 360", "Body and legs, version 6"], ["MuJoCo model", "Real masses, simple collision shapes"], ["MG90S servo model", "Torque falls with speed"], ["Behaviours", "Stand, crawl, rear up, jump"]]},
+    gallery: [["assets/projects/quadruped-crawl.webp", "The quadruped in MuJoCo walking with a crawl gait on a checkered floor, with time, distance and pitch overlaid", "Crawl gait in MuJoCo, played at twice real speed, with distance and pitch logged live."], ["assets/projects/quadruped-rear-up.webp", "The quadruped reared up on its back feet in simulation, pitched about 40 degrees nose-up", "Rearing up and balancing on the back feet, about 40° nose-up, within what the MG90S model can deliver."]],
     sections: [
       { title: 'Design', text: [
         'The body and legs are designed in Fusion 360, now on version 6, around MG90S micro servos.',
@@ -209,6 +218,7 @@ export const PROJECTS = [
     tags: ['Raspberry Pi', 'OpenCV', 'Python'], colors: ['#4f8cff', '#07122b'],
     context: 'Mechatronics Lab course project, KLE Tech', year: '2025', team: 'Team of 4',
     facts: [['1', 'camera'], ['4', 'team members']],
+    flow: {"steps": [["IP camera", "Streams frames"], ["Laptop", "A Haar cascade finds the face"], ["Steering", "Offset from centre, with a dead zone"], ["TCP socket", "Commands to the Pi"], ["Motors", "ESCs drive the wheels"]], "note": "Every frame, the robot turns to keep the face centred"},
     sections: [
       { title: 'How it works', list: [
         'An IP camera streams frames to a laptop, where OpenCV finds the face in each one with a Haar cascade.',
@@ -228,6 +238,7 @@ export const PROJECTS = [
     tags: ['Flutter', 'NestJS', 'PostgreSQL', 'AWS'], colors: ['#ff6a2b', '#2a0d04'],
     context: 'Product for the yarn trade in Ichalkaranji, Maharashtra', year: '2026', status: 'In progress',
     facts: [['6', 'user roles'], ['11', 'contract stages'], ['3', 'gate-pass transfer flows'], ['25', 'database tables']],
+    flow: {"steps": [["Contract", "An agent drafts the deal"], ["Accept", "Each side picks its invoicing firm"], ["Gate pass", "Signed QR code"], ["Hand-over", "Transporter or sizing unit"], ["Warehouse scan", "Goods released"], ["Delivered", "Payment tracked, contract closed"]]},
     sections: [
       { title: 'The problem', text: [
         "In Ichalkaranji's yarn market, deals are made by word of mouth, gate passes are written by hand and everything else happens over phone calls. When a consignment goes missing or a payment is disputed, there is no record to go back to.",
@@ -257,6 +268,8 @@ export const PROJECTS = [
     context: 'Campus safety prototype for KLE Technological University, Hubballi', year: '2026',
     facts: [['10 s', 'QR code refresh'], ['3', 'apps: student, guard, admin'], ['2', 'editions: phone and laptop']],
     links: [['Source on GitHub', 'https://github.com/Shlokvenga/KavachAPP']],
+    flow: {"steps": [["Gate", "Rotating QR and fingerprint"], ["On campus", "CCTV flags behaviour, never identities"], ["SOS or Saathi Walk", "Routed to the nearest guard"], ["Campus hub", "Replays every action to every device"], ["Console", "3D twin, alerts, audit log"]]},
+    gallery: [["assets/projects/kavach-command-centre.webp", "Kavach command centre on the security laptop: setup steps, campus counts, a campus map and alert panels", "The command centre on the security-office laptop, ready for its first cameras, phones and visitors."], ["assets/projects/kavach-phone.webp", "The Kavach phone app sign-in screen, which accepts only KLE Tech email addresses", "The phone app for students and guards, signed in with a college email."]],
     sections: [
       { title: 'The idea', text: [
         'Identify at the doors, anonymous in between. Students are verified at checkpoints with a rotating QR code. Between checkpoints, CCTV only watches for dangerous behaviour and never identifies anyone. At night, students can ask for an escort called Saathi Walk.',
@@ -283,6 +296,7 @@ export const PROJECTS = [
     tags: ['Node.js', 'Express', 'SQLite', 'JWT'], colors: ['#f1ede4', '#5a1a1a'],
     context: 'Built for the Automation & Robotics department, KLE Tech', year: '2026',
     facts: [['10', 'project types, from mini projects to capstones'], ['5', 'roles: student, mentor, HOD, lab staff, admin'], ['1', 'dashboard for everyone'], ['0', 'internet needed']],
+    flow: {"steps": [["Draft", "Team, dates, mentor"], ["Mentor", "Reviews"], ["HOD", "Approves"], ["Numbered", "Project goes active"], ["BOM and purchases", "HOD signs, stock arrives"], ["Issue and return", "Overdue alerts"], ["Completed", "Everything back"]]},
     sections: [
       { title: 'Why', text: [
         'A department runs dozens of student projects at once: mini and minor projects, capstones, SDP, IRP and REU work, competitions and lab open-ended tasks. CIMS gives each one a single record, from proposal to close, that students, faculty and lab staff all work from.',
