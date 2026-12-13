@@ -84,6 +84,9 @@
     #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
     #gl.ready { opacity: 1; }
     .handoff { position: absolute; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; }
+    /* With the scroll timeline running, the light sections slide up under the last screen of the intro,
+       so Work is already in place when the paper fills the screen (no blank paper in between) */
+    .overlap .light { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; }
 
     .hero {
       position: absolute; inset: 64px 0 0; padding: 0 var(--gutter) clamp(28px, 6vh, 64px);
@@ -737,7 +740,8 @@
     const GRAB_Y = TILE_TOP - TILE.bite, HOVER_Y = GRAB_Y + 0.75;
     const PRESENT = [0, 2.85, 1.75];
 
-    const PICK_T = 1.5, ZOOM = [3.0, 4.4], END = 4.6;
+    // The tile fills the screen at about 3.65, so the intro ends there rather than zooming on into blank paper
+    const PICK_T = 1.5, ZOOM = [3.0, 4.4], END = 3.85;
 
     // Arm keys: [x, y, z, toolPitch, faceHeading, grip]
     const armAt = track([
@@ -1227,14 +1231,17 @@
     const intro = gsap.timeline({ paused: true });
     intro.to(state, { time: END, duration: END, ease: 'none' }, 0)
       .to('.hero', { autoAlpha: 0, y: -40, duration: 0.6, ease: 'power1.in' }, 0)
-      .to('.handoff', { opacity: 1, duration: 0.45, ease: 'power1.in' }, ZOOM[1] - 0.5);
+      .to('.handoff', { opacity: 1, duration: 0.25, ease: 'power1.in' }, END - 0.4)
+      .fromTo('.light', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15, ease: 'none', immediateRender: false }, END - 0.15);
+    gsap.set('.light', { autoAlpha: 0 });
+    document.documentElement.classList.add('overlap');
     document.getElementById('story').style.height = `${Math.round(END * 70 + 100)}vh`;
     const header = document.querySelector('header');
     const introST = ScrollTrigger.create({ animation: intro, trigger: '#story', start: 'top top', end: 'bottom bottom', scrub: 1 });
     const lightST = ScrollTrigger.create({ trigger: '.light', start: 'top 32px', end: 'bottom 32px' });
     // Dark nav once the paper has filled the intro stage, and over the light sections
     const updateHeader = () => {
-      const from = introST.start + (introST.end - introST.start) * (ZOOM[1] - 0.15) / END;
+      const from = introST.start + (introST.end - introST.start) * (END - 0.3) / END;
       header.classList.toggle('on-light', scrollY + 32 >= from && scrollY + 32 < lightST.end + 32);
       header.classList.toggle('solid', scrollY >= introST.end);
     };
