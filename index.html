@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://shlok.vengurlekar.co.in/">
   <meta property="og:site_name" content="Shlok Vengurlekar">
   <meta property="og:title" content="Shlok Vengurlekar — Automation &amp; Robotics">
-  <meta property="og:description" content="Robotic arm design, embedded systems, ROS2 and full-stack software. Selected work, about and contact.">
+  <meta property="og:description" content="Robotic arm design, embedded systems, ROS2 and full-stack software. Selected work, achievements, about and contact.">
   <meta property="og:image" content="https://shlok.vengurlekar.co.in/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -171,6 +171,52 @@
       opacity: 0; visibility: hidden; pointer-events: none; white-space: nowrap;
     }
 
+    /* ---------- Achievements ---------- */
+    #achievements { padding: clamp(96px, 13vw, 170px) var(--gutter) clamp(72px, 9vw, 120px); border-top: 1px solid var(--line); }
+    .ach { max-width: 1240px; margin: 0 auto; }
+    .ach-head h2 { margin: 12px 0 clamp(36px, 5vw, 64px); font: 600 clamp(40px, 6vw, 88px)/.95 var(--sans); letter-spacing: -0.045em; }
+    .ach-head h2 span { color: var(--accent); }
+    .ach-feature { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: center;
+      padding: clamp(18px, 2.4vw, 28px); background: #fbfaf7; border: 1px solid var(--line); border-radius: 22px; }
+    .ach-media { position: relative; margin: 0; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: #ddd; }
+    .ach-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ach-media figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 999px;
+      background: rgba(10,10,11,.72); color: #f2f1ee; font: 400 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .ach-medal { position: absolute; top: 14px; left: 14px; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%;
+      background: var(--accent); color: #fff; font: 600 30px/1 var(--sans); letter-spacing: -0.04em; box-shadow: 0 10px 30px rgba(255,90,31,.35); }
+    .ach-medal sup { font-size: .5em; margin-left: 1px; }
+    .ach-text h3 { margin: 14px 0 16px; font: 600 clamp(28px, 3.2vw, 46px)/1.02 var(--sans); letter-spacing: -0.035em; }
+    .ach-text p { margin: 0 0 18px; color: var(--soft); font-size: 16px; line-height: 1.6; max-width: 60ch; }
+    .ach-text p.hook { color: var(--ink); font-size: clamp(17px, 1.5vw, 19px); }
+    .ach-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 26px 0 22px; padding: 22px 0 0; list-style: none; border-top: 1px solid var(--line); }
+    .ach-stats b { display: block; font: 600 clamp(30px, 3vw, 44px)/1 var(--sans); letter-spacing: -0.04em; margin-bottom: 8px; }
+    .ach-stats li:first-child b { color: var(--accent); }
+    .ach-stats span { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .ach-list { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; }
+    .ach-list li { display: grid; grid-template-columns: 120px 1fr auto; gap: clamp(16px, 3vw, 40px); align-items: baseline;
+      padding: 26px 0; border-top: 1px solid var(--line); }
+    .ach-list li:last-child { border-bottom: 1px solid var(--line); }
+    .ach-mark { font: 600 clamp(30px, 3vw, 42px)/1 var(--sans); letter-spacing: -0.04em; }
+    .ach-mark sup { font-size: .5em; }
+    .ach-mark.rank { color: var(--accent); }
+    .ach-mark.tag { font: 400 12px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .ach-list h3 { margin: 0 0 6px; font: 500 clamp(19px, 1.8vw, 23px)/1.25 var(--sans); letter-spacing: -0.015em; }
+    .ach-list p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.55; max-width: 70ch; }
+    .ach-list a.more { display: inline-block; margin-top: 8px; font: 400 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .ach-list a.more:hover { color: var(--accent); }
+    .ach-list .when { white-space: nowrap; }
+    @media (max-width: 960px) {
+      .ach-feature { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .ach-medal { width: 64px; height: 64px; font-size: 24px; }
+      .ach-stats { gap: 10px; }
+      .ach-stats span { font-size: 12px; }
+      .ach-list li { grid-template-columns: 1fr; row-gap: 8px; }
+      .ach-list .when { grid-row: 1; justify-self: end; margin-top: -2px; }
+      .ach-list .ach-mark { grid-row: 1; }
+    }
+
     /* ---------- About ---------- */
     #about { padding: clamp(96px, 14vw, 180px) var(--gutter); border-top: 1px solid var(--line); }
     .about { display: grid; grid-template-columns: 1fr 2.2fr; gap: clamp(32px, 6vw, 96px); max-width: 1240px; margin: 0 auto; }
@@ -229,6 +275,7 @@
     <a href="#top" class="logo">Shlok<span>.</span></a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
+      <a href="#achievements" class="hide-sm">Achievements</a>
       <a href="#about" class="hide-sm">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -262,6 +309,71 @@
         </div>
       </section>
 
+      <section id="achievements" aria-labelledby="ach-title">
+        <div class="ach">
+          <div class="ach-head">
+            <span class="label">Achievements</span>
+            <h2 id="ach-title">Wins on the board<span>.</span></h2>
+          </div>
+
+          <article class="ach-feature">
+            <figure class="ach-media">
+              <img src="assets/achievements/rero-track.webp" alt="Our line-following robot on the real ReRo competition track, crossing the inverted black strip, seen from the lab's live-stream camera" loading="lazy" decoding="async" width="780" height="585">
+              <span class="ach-medal" aria-hidden="true"><span>1<sup>st</sup></span></span>
+              <figcaption>Live stream · ReRo Lab, Bengaluru</figcaption>
+            </figure>
+            <div class="ach-text">
+              <span class="label">Nov 2026 · National level · IEEE RAS, PES University</span>
+              <h3>1st place, ReRo Online Robotics Hackathon</h3>
+              <p class="hook">We won a robot race without ever touching the robot.</p>
+              <p>The robot sat in a lab in Bengaluru, and we only ever reached it over the internet: every change was flashed remotely in 30-minute slots, and the only way to watch it run was a live stream. So my team, Grand Line Racers, built our own simulator of the track and fixed most bugs before they ever reached the hardware.</p>
+              <ul class="ach-stats">
+                <li><b>1st</b><span>of around 50 teams</span></li>
+                <li><b>1:53</b><span>fastest full lap</span></li>
+                <li><b>2</b><span>teams finished the whole track</span></li>
+              </ul>
+              <p>Round 1 was a Python controller in simulation. In round 2 we ported it to C++ on an ESP32-S3 with an 8-sensor line array, through a zig-zag, a loop, a fork, a dashed line, four linked circles and a white-on-black section. Only two teams finished, and the win came down to a tiebreaker run.</p>
+            </div>
+          </article>
+
+          <ul class="ach-list">
+            <li>
+              <span class="ach-mark rank">2<sup>nd</sup></span>
+              <div>
+                <h3>Meshmerize, IIT Bombay Techfest 2025, Bangalore zonals</h3>
+                <p>Second place in Techfest's maze-solving robot competition at the Bangalore zonal round, as a team of four from KLE Tech.</p>
+              </div>
+              <span class="label when">Oct 2025</span>
+            </li>
+            <li>
+              <span class="ach-mark tag">Hackathon</span>
+              <div>
+                <h3>B1 Hacktober Physical AI Hackathon, Bengaluru</h3>
+                <p>At India's longest physical AI hackathon, we built a sorter on an SO-101 arm that weighs each object from its own motor current, with no load cell.</p>
+                <a class="more" href="projects/sees-and-feels-sorter/index.html">See the project →</a>
+              </div>
+              <span class="label when">Oct 2026</span>
+            </li>
+            <li>
+              <span class="ach-mark tag">Hackathon</span>
+              <div>
+                <h3>Robotics Innovation Hackathon, VNR VJIET, Hyderabad</h3>
+                <p>Depth perception from a single Raspberry Pi 5 camera using AI depth models, with a vision-language model for scene reasoning, checked against an Intel RealSense D455.</p>
+              </div>
+              <span class="label when">2026</span>
+            </li>
+            <li>
+              <span class="ach-mark tag">Leadership</span>
+              <div>
+                <h3>Co-founder and Secretary, IEEE RAS Student Branch Chapter</h3>
+                <p>Set up the IEEE Robotics and Automation Society (RAS) Student Branch Chapter at KLE Tech and led its technical initiatives.</p>
+              </div>
+              <span class="label when">KLE Tech</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section id="about">
         <div class="about">
           <span class="label">About</span>
@@ -270,8 +382,8 @@
             <ul class="stats">
               <li><b>8.8</b><span>CGPA out of 10</span></li>
               <li><b>2028</b><span>B.E. Automation &amp; Robotics, KLE Technological University</span></li>
-              <li><b>2nd</b><span>IIT Bombay Techfest 2025, zonal round</span></li>
-              <li><b>IEEE</b><span>Co-founder &amp; Secretary, student branch chapter</span></li>
+              <li><b>1st</b><span>National-level ReRo robotics hackathon 2026, of ~50 teams</span></li>
+              <li><b>IEEE RAS</b><span>Co-founder &amp; Secretary, Student Branch Chapter</span></li>
             </ul>
             <div class="caps">
               <div><span class="label">Programming</span><ul><li>Python</li><li>C / C++</li><li>MATLAB</li><li>ROS2</li></ul></div>
@@ -308,26 +420,6 @@
     // BEGIN GENERATED PROJECTS: written by tools/build-projects.mjs from data/projects.js. Edit the data file, not this block.
     const PROJECTS = [
       {
-        "slug": "textileconnect",
-        "title": "TextileConnect",
-        "kicker": "Platform · In progress",
-        "stat": "25 tables",
-        "blurb": "A digital chain of custody for India's textile MSMEs: QR-verified gate passes, warehouse scans and delivery confirmations replace oral yarn contracts and handwritten paperwork. Flutter app and NestJS/PostgreSQL backend, 6 user roles, role-based access and an immutable audit trail.",
-        "tags": [
-          "Flutter",
-          "NestJS",
-          "PostgreSQL",
-          "AWS"
-        ],
-        "colors": [
-          "#ff6a2b",
-          "#2a0d04"
-        ],
-        "image": "assets/projects/textileconnect.webp",
-        "imageAlt": "TextileConnect app showing a gate pass with live tracking and delivery progress",
-        "imagePos": "right center"
-      },
-      {
         "slug": "amr-control",
         "title": "AMR Control",
         "kicker": "ROS 2 · Robot + fleet software",
@@ -347,46 +439,6 @@
         "image": "assets/projects/amr-control.webp",
         "imageAlt": "AMR Fleet dashboard overview: robots online, jobs, utilisation and battery, a live floor map with robots on it, and the robot list",
         "imagePos": "center"
-      },
-      {
-        "slug": "sees-and-feels-sorter",
-        "title": "Sees & Feels Sorter",
-        "kicker": "Physical AI · Hackathon",
-        "stat": "No load cell",
-        "blurb": "Team build at the B1 Hacktober Physical AI hackathon in Bengaluru. An SO-101 arm grasps items with a learned ACT policy, weighs them through its own motor load instead of a load cell, checks every motion in a MuJoCo digital twin, and sorts them by weight.",
-        "tags": [
-          "LeRobot",
-          "ACT",
-          "MuJoCo",
-          "Python"
-        ],
-        "colors": [
-          "#b86e00",
-          "#2b1d00"
-        ],
-        "image": "assets/projects/sees-and-feels-sorter.webp",
-        "imageAlt": "Overhead camera view of the SO-101 arm above the mat, with an item and the paper drop spots",
-        "imagePos": "center"
-      },
-      {
-        "slug": "kavach",
-        "title": "Kavach",
-        "kicker": "Campus safety · Prototype",
-        "stat": "Rotating QR",
-        "blurb": "Campus safety for KLE Tech: identify at the doors, anonymous in between. Rotating-QR checks at checkpoints, CCTV that flags dangerous behaviour without identifying anyone, and Saathi Walk night escorts. Android app for students and guards, laptop console with a 3D digital twin.",
-        "tags": [
-          "React",
-          "Capacitor",
-          "Cesium",
-          "Node.js"
-        ],
-        "colors": [
-          "#ff4d6d",
-          "#2b0710"
-        ],
-        "image": "assets/projects/kavach.webp",
-        "imageAlt": "Kavach admin console overview with campus counters and the live campus map",
-        "imagePos": "right center"
       },
       {
         "slug": "jigyasa",
@@ -410,75 +462,24 @@
         "imagePos": "right center"
       },
       {
-        "slug": "quadruped",
-        "title": "Quadruped",
-        "kicker": "Legged robot · Simulation",
-        "stat": "0.5 kg",
-        "blurb": "A small servo-driven quadruped designed in Fusion 360 and simulated in MuJoCo. A model of the MG90S servo, with torque that falls off with speed, drives four behaviours: stand, crawl, rear up on the back feet, and jump.",
+        "slug": "sees-and-feels-sorter",
+        "title": "Sees & Feels Sorter",
+        "kicker": "Physical AI · Hackathon",
+        "stat": "No load cell",
+        "blurb": "Team build at the B1 Hacktober Physical AI hackathon in Bengaluru. An SO-101 arm grasps items with a learned ACT policy, weighs them through its own motor load instead of a load cell, checks every motion in a MuJoCo digital twin, and sorts them by weight.",
         "tags": [
-          "Fusion 360",
+          "LeRobot",
+          "ACT",
           "MuJoCo",
           "Python"
         ],
         "colors": [
-          "#0b7f93",
-          "#032a30"
+          "#b86e00",
+          "#2b1d00"
         ],
-        "image": "assets/projects/quadruped.webp",
-        "imageAlt": "The quadruped crawling in the MuJoCo simulation",
+        "image": "assets/projects/sees-and-feels-sorter.webp",
+        "imageAlt": "Overhead camera view of the SO-101 arm above the mat, with an item and the paper drop spots",
         "imagePos": "center"
-      },
-      {
-        "slug": "pick-and-place-arm",
-        "title": "Pick & Place Arm",
-        "kicker": "2-DOF · Mechanical design",
-        "stat": "±0.1 mm",
-        "blurb": "A revolute planar arm for desktop SMT assembly. Kinematics, harmonic-drive sizing, static and modal FEA. All 18 quantitative specs met, in Aluminium 6061-T6 chosen with Ashby indices. Fabrication-ready.",
-        "tags": [
-          "SolidWorks",
-          "MATLAB",
-          "FEA"
-        ],
-        "colors": [
-          "#d9dde3",
-          "#3a4048"
-        ]
-      },
-      {
-        "slug": "cims",
-        "title": "CIMS",
-        "kicker": "University project management · Web app",
-        "stat": "10 project types",
-        "blurb": "A project management system for the Automation & Robotics department at KLE Tech. Students register their projects, mentors and the HOD approve them, and every project gets a number, a team, a timeline and a live status, with the lab's components, purchases and returns run under it.",
-        "tags": [
-          "Node.js",
-          "Express",
-          "SQLite",
-          "JWT"
-        ],
-        "colors": [
-          "#f1ede4",
-          "#5a1a1a"
-        ],
-        "image": "assets/projects/cims.webp",
-        "imageAlt": "CIMS sign-in page in KLE Tech branding",
-        "imagePos": "right center"
-      },
-      {
-        "slug": "person-follower-bot",
-        "title": "Person Follower Bot",
-        "kicker": "Mobile robot · Vision",
-        "stat": "Real-time",
-        "blurb": "A mobile robot that finds a person and follows them. OpenCV face detection on an IP camera feed decides the steering, and a Raspberry Pi drives ESC-controlled DC motors from a LiPo with buck-regulated rails.",
-        "tags": [
-          "Raspberry Pi",
-          "OpenCV",
-          "Python"
-        ],
-        "colors": [
-          "#4f8cff",
-          "#07122b"
-        ]
       },
       {
         "slug": "depth-from-rgb",
@@ -499,6 +500,117 @@
         "image": "assets/projects/depth-from-rgb.webp",
         "imageAlt": "Camera feed beside its metric depth map, with a keyboard, mouse and phone each labelled with its distance",
         "imagePos": "center"
+      },
+      {
+        "slug": "pick-and-place-arm",
+        "title": "Pick & Place Arm",
+        "kicker": "2-DOF · Mechanical design",
+        "stat": "±0.1 mm",
+        "blurb": "A revolute planar arm for desktop SMT assembly. Kinematics, harmonic-drive sizing, static and modal FEA. All 18 quantitative specs met, in Aluminium 6061-T6 chosen with Ashby indices. Fabrication-ready.",
+        "tags": [
+          "SolidWorks",
+          "MATLAB",
+          "FEA"
+        ],
+        "colors": [
+          "#d9dde3",
+          "#3a4048"
+        ]
+      },
+      {
+        "slug": "quadruped",
+        "title": "Quadruped",
+        "kicker": "Legged robot · Simulation",
+        "stat": "0.5 kg",
+        "blurb": "A small servo-driven quadruped designed in Fusion 360 and simulated in MuJoCo. A model of the MG90S servo, with torque that falls off with speed, drives four behaviours: stand, crawl, rear up on the back feet, and jump.",
+        "tags": [
+          "Fusion 360",
+          "MuJoCo",
+          "Python"
+        ],
+        "colors": [
+          "#0b7f93",
+          "#032a30"
+        ],
+        "image": "assets/projects/quadruped.webp",
+        "imageAlt": "The quadruped crawling in the MuJoCo simulation",
+        "imagePos": "center"
+      },
+      {
+        "slug": "person-follower-bot",
+        "title": "Person Follower Bot",
+        "kicker": "Mobile robot · Vision",
+        "stat": "Real-time",
+        "blurb": "A mobile robot that finds a person and follows them. OpenCV face detection on an IP camera feed decides the steering, and a Raspberry Pi drives ESC-controlled DC motors from a LiPo with buck-regulated rails.",
+        "tags": [
+          "Raspberry Pi",
+          "OpenCV",
+          "Python"
+        ],
+        "colors": [
+          "#4f8cff",
+          "#07122b"
+        ]
+      },
+      {
+        "slug": "textileconnect",
+        "title": "TextileConnect",
+        "kicker": "Platform · In progress",
+        "stat": "25 tables",
+        "blurb": "A digital chain of custody for India's textile MSMEs: QR-verified gate passes, warehouse scans and delivery confirmations replace oral yarn contracts and handwritten paperwork. Flutter app and NestJS/PostgreSQL backend, 6 user roles, role-based access and an immutable audit trail.",
+        "tags": [
+          "Flutter",
+          "NestJS",
+          "PostgreSQL",
+          "AWS"
+        ],
+        "colors": [
+          "#ff6a2b",
+          "#2a0d04"
+        ],
+        "image": "assets/projects/textileconnect.webp",
+        "imageAlt": "TextileConnect app showing a gate pass with live tracking and delivery progress",
+        "imagePos": "right center"
+      },
+      {
+        "slug": "kavach",
+        "title": "Kavach",
+        "kicker": "Campus safety · Prototype",
+        "stat": "Rotating QR",
+        "blurb": "Campus safety for KLE Tech: identify at the doors, anonymous in between. Rotating-QR checks at checkpoints, CCTV that flags dangerous behaviour without identifying anyone, and Saathi Walk night escorts. Android app for students and guards, laptop console with a 3D digital twin.",
+        "tags": [
+          "React",
+          "Capacitor",
+          "Cesium",
+          "Node.js"
+        ],
+        "colors": [
+          "#ff4d6d",
+          "#2b0710"
+        ],
+        "image": "assets/projects/kavach.webp",
+        "imageAlt": "Kavach admin console overview with campus counters and the live campus map",
+        "imagePos": "right center"
+      },
+      {
+        "slug": "cims",
+        "title": "CIMS",
+        "kicker": "University project management · Web app",
+        "stat": "10 project types",
+        "blurb": "A project management system for the Automation & Robotics department at KLE Tech. Students register their projects, mentors and the HOD approve them, and every project gets a number, a team, a timeline and a live status, with the lab's components, purchases and returns run under it.",
+        "tags": [
+          "Node.js",
+          "Express",
+          "SQLite",
+          "JWT"
+        ],
+        "colors": [
+          "#f1ede4",
+          "#5a1a1a"
+        ],
+        "image": "assets/projects/cims.webp",
+        "imageAlt": "CIMS sign-in page in KLE Tech branding",
+        "imagePos": "right center"
       }
     ];
     const pad = n => String(n).padStart(2, '0');
